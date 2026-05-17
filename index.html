@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reality Rental — Аренда оборудования для реалити-шоу</title>
+<link rel="icon" type="image/png" href="logo-rr-kv.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0906;--bg2:#120d08;--bg3:#181108;
+  --text:#f2ede6;--dim:rgba(242,237,230,.44);--dimmer:rgba(242,237,230,.17);
+  --orange:#e07428;--orange2:#f08840;
+  --border:rgba(242,237,230,.07);--oborder:rgba(224,116,40,.32);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px 52px;transition:all .35s}
+nav.on{background:rgba(12,9,6,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{text-decoration:none;display:inline-flex;align-items:center}
+.logo img{height:28px;display:block;transition:opacity .2s,transform .55s cubic-bezier(.16,1,.3,1),filter .4s}
+.logo img:hover{opacity:.75}
+nav.on .logo img{transform:scale(0.88)}
+.nav-links{display:flex;gap:38px;list-style:none}
+.nav-links a{color:var(--dim);text-decoration:none;font-family:'Raleway',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;transition:color .25s,transform .25s;position:relative;padding-bottom:3px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nav-links a:hover{color:var(--text);transform:translateY(-1px)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{background:var(--orange)!important;color:#fff!important;padding:8px 20px;border-radius:2px;font-weight:600!important;overflow:hidden;position:relative}
+.nav-cta::after{display:none!important}
+.nav-cta::before{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .45s ease;pointer-events:none}
+.nav-cta:hover{background:var(--orange2)!important;transform:translateY(-1px)}
+.nav-cta:hover::before{left:160%}
+
+/* ─── HERO ─── */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;
+  background:url('generated/rr-hero.png') center 30%/cover no-repeat;
+  filter:saturate(.2) brightness(.3);transform:scale(1.08);transition:transform 10s ease}
+.hero.go .hero-bg{transform:scale(1)}
+.hero::before{content:'';position:absolute;inset:0;z-index:1;opacity:.4;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  background-size:180px;animation:grain .25s steps(1) infinite}
+@keyframes grain{0%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}30%{background-position:7% -25%}40%{background-position:20% 25%}50%{background-position:-25% 10%}60%{background-position:15% 5%}70%{background-position:0 15%}80%{background-position:25% 35%}90%{background-position:-10% 10%}}
+.hero-vig{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(12,9,6,.2) 0%,rgba(12,9,6,.05) 40%,rgba(12,9,6,.55) 75%,rgba(12,9,6,1) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 52px;padding-top:90px}
+.hero-eyebrow{font-family:'Raleway',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.45em;text-transform:uppercase;color:var(--orange);margin-bottom:24px;opacity:0;transform:translateY(14px);animation:fu .7s ease forwards .4s}
+.hero-title{font-family:'Raleway',sans-serif;font-weight:200;font-size:clamp(64px,11.5vw,170px);line-height:.92;letter-spacing:.08em;text-transform:uppercase;color:var(--text);overflow:hidden}
+.hl{display:block;opacity:0;transform:translateY(110%)}
+.hl:nth-child(1){animation:su .9s cubic-bezier(.16,1,.3,1) forwards .55s}
+.hl:nth-child(2){animation:su .9s cubic-bezier(.16,1,.3,1) forwards .75s;color:var(--orange);font-weight:300}
+.hero-sub{margin-top:30px;max-width:460px;font-size:.98rem;font-weight:300;color:var(--dim);line-height:1.9;opacity:0;animation:fu .7s ease forwards 1.05s}
+.hero-btns{margin-top:36px;display:flex;gap:14px;align-items:center;opacity:0;animation:fu .7s ease forwards 1.25s}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:'Raleway',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:all .2s}
+.btn-o{background:var(--orange);color:#fff;padding:13px 30px}
+.btn-o:hover{background:var(--orange2);transform:translateY(-1px)}
+.btn-ghost{color:var(--dim);border-bottom:1px solid var(--oborder);padding-bottom:1px;font-size:.85rem;font-weight:400;letter-spacing:.06em;text-transform:none}
+.btn-ghost:hover{color:var(--text)}
+.hero-strip{position:absolute;bottom:44px;left:52px;right:100px;z-index:2;display:flex;align-items:center;opacity:0;animation:fu .7s ease forwards 1.55s}
+.hloc{font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dimmer);white-space:nowrap;font-weight:500}
+.hloc.home{color:var(--orange)}
+.hdot{width:3px;height:3px;border-radius:50%;background:var(--dimmer);margin:0 13px;flex-shrink:0}
+.hdot.a{background:var(--orange)}
+.hline{flex:1;height:1px;background:linear-gradient(90deg,var(--oborder),rgba(224,116,40,.08));margin:0 18px}
+.rec{position:fixed;top:72px;right:52px;z-index:200;display:flex;align-items:center;gap:7px;opacity:0;animation:fu .5s ease forwards 2s}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#e03428;box-shadow:0 0 6px 2px rgba(224,52,40,.7),0 0 14px 4px rgba(224,52,40,.35);animation:blink 1.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px 2px rgba(224,52,40,.7),0 0 14px 4px rgba(224,52,40,.35)}50%{opacity:.25;box-shadow:0 0 2px 1px rgba(224,52,40,.2)}}
+.rec span{font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.3em;color:#e03428;font-weight:700;text-shadow:0 0 8px rgba(224,52,40,.6)}
+.hero-scroll{position:absolute;bottom:44px;right:52px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fu .6s ease forwards 1.8s}
+.scroll-bar{width:1px;height:48px;background:var(--orange);animation:sbar 2s ease infinite}
+.hero-scroll span{writing-mode:vertical-lr;font-family:'Raleway',sans-serif;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dimmer);font-weight:500}
+@keyframes sbar{0%{transform:scaleY(1);opacity:1;transform-origin:top}50%{transform:scaleY(0);opacity:0;transform-origin:top}51%{transform:scaleY(0);transform-origin:bottom}100%{transform:scaleY(1);opacity:1;transform-origin:bottom}}
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+@keyframes su{to{opacity:1;transform:translateY(0)}}
+
+/* ─── TICKER ─── */
+.ticker{background:var(--orange);padding:13px 0;overflow:hidden}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 35s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.ti{font-family:'Raleway',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:0 28px;display:inline-flex;align-items:center}
+.ts{display:inline-block;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.3);margin-left:28px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── UTILS ─── */
+.s{padding:110px 52px}
+.slabel{font-family:'Raleway',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.stitle{font-family:'Raleway',sans-serif;font-weight:700;font-size:clamp(34px,5.5vw,68px);line-height:.96;text-transform:uppercase;letter-spacing:.04em}
+.stitle em{font-style:normal;color:var(--orange)}
+.r{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.r.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ─── ABOUT ─── */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.aimg{position:relative;aspect-ratio:3/4;overflow:hidden}
+.aimg img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.9);transition:transform .7s,filter .4s}
+.aimg:hover img{transform:scale(1.04);filter:saturate(1)}
+.aimg::after{content:'';position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;border:1px solid var(--orange);z-index:-1;opacity:.22}
+.aimg-cap{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;background:rgba(12,9,6,.75);font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.atxt{padding-left:8px}
+.atitle{font-family:'Raleway',sans-serif;font-weight:700;font-size:clamp(28px,4vw,52px);line-height:.96;text-transform:uppercase;letter-spacing:.03em;margin-bottom:28px}
+.atitle em{font-style:normal;color:var(--orange)}
+.atxt p{color:var(--dim);line-height:1.95;font-size:.97rem;margin-bottom:20px}
+.atxt strong{color:var(--text);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tag{font-family:'Raleway',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);border:1px solid var(--oborder);padding:5px 13px;border-radius:2px}
+
+/* ─── STATS ─── */
+.stats-bg{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:52px 28px;border-right:1px solid var(--border);text-align:center}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(52px,7.5vw,92px);line-height:1;letter-spacing:-.02em;color:var(--text)}
+.stat-n sup{font-size:.42em;color:var(--orange);vertical-align:super}
+.stat-l{margin-top:8px;font-family:'Raleway',sans-serif;font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:500}
+
+/* ─── SERVICES ─── */
+.srv-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:52px}
+.srv-head-right{color:var(--dim);font-size:.93rem;line-height:1.9;padding-bottom:3px}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.srv{background:var(--bg2);padding:48px 36px;position:relative;overflow:hidden;transition:background .3s}
+.srv::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.srv:hover{background:var(--bg3)}
+.srv:hover::after{transform:scaleX(1)}
+.srv-num{position:absolute;top:24px;right:24px;font-family:'Raleway',sans-serif;font-weight:800;font-size:4.5rem;color:var(--border);line-height:1;transition:color .3s}
+.srv:hover .srv-num{color:rgba(224,116,40,.06)}
+.srv-icon{width:42px;height:42px;color:var(--orange);margin-bottom:24px}
+.srv-h{font-family:'Raleway',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:13px}
+.srv-p{font-size:.9rem;color:var(--dim);line-height:1.88;margin-bottom:22px}
+.srv-ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.srv-ul li{font-size:.82rem;color:var(--dim);display:flex;align-items:center;gap:10px}
+.srv-ul li::before{content:'';width:14px;height:1px;background:var(--orange);flex-shrink:0}
+
+/* ─── LOCATIONS ─── */
+.loc-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
+.loc-scroll{overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.loc-scroll::-webkit-scrollbar{display:none}
+.loc-scroll.drag{cursor:grabbing}
+.loc-track{display:flex;gap:14px;width:max-content}
+.loc-card{position:relative;width:300px;height:420px;flex-shrink:0;overflow:hidden}
+.loc-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.65) brightness(.65);transition:transform .6s,filter .4s}
+.loc-card:hover img{transform:scale(1.06);filter:saturate(.9) brightness(.82)}
+.loc-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,6,.94) 0%,transparent 55%)}
+.loc-yr{position:absolute;top:16px;right:16px;font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.2em;color:rgba(242,237,230,.4);font-weight:500}
+.loc-info{position:absolute;bottom:22px;left:20px;right:20px}
+.loc-city{font-family:'Raleway',sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;color:#fff}
+.loc-reg{margin-top:4px;font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);font-weight:600}
+.loc-extra{background:var(--bg3);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:28px;width:250px;flex-shrink:0}
+
+/* ─── MAP ─── */
+.map-s{background:var(--bg2);padding:96px 52px;border-top:1px solid var(--border)}
+.map-wrap{position:relative;max-width:860px;margin:56px auto 0;height:370px}
+.map-grid{position:absolute;inset:0;background:
+  radial-gradient(ellipse 55% 48% at 58% 42%,rgba(224,116,40,.04) 0%,transparent 65%),
+  repeating-linear-gradient(0deg,transparent,transparent 34px,rgba(242,237,230,.04) 35px),
+  repeating-linear-gradient(90deg,transparent,transparent 34px,rgba(242,237,230,.04) 35px)}
+.map-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.12}
+.map-dot{position:absolute;transform:translate(-50%,-50%);cursor:pointer}
+.map-pin{width:8px;height:8px;border-radius:50%;background:var(--orange);position:relative}
+.map-pin::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--orange);opacity:.5;animation:pr 2s ease infinite}
+.map-pin::after{content:'';position:absolute;inset:-11px;border-radius:50%;border:1px solid var(--orange);opacity:.2;animation:pr 2s ease infinite .45s}
+@keyframes pr{0%{transform:scale(.5);opacity:.5}100%{transform:scale(2.2);opacity:0}}
+.map-label{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--oborder);padding:5px 10px;font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s;font-weight:700}
+.map-dot:hover .map-label{opacity:1}
+.map-dot.hq .map-pin{background:var(--text);width:10px;height:10px}
+.map-dot.hq .map-pin::before,.map-dot.hq .map-pin::after{border-color:var(--text)}
+
+/* ─── EQUIPMENT ─── */
+.eq-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:52px}
+.eq-card{position:relative;overflow:hidden;cursor:pointer;grid-column:span 2;aspect-ratio:4/3}
+.eq-card.half{grid-column:span 3;aspect-ratio:16/9}
+.eq-card.full{grid-column:span 6;aspect-ratio:4/1}
+.eq-card img{width:100%;height:100%;object-fit:cover;filter:saturate(.3) brightness(.45);transition:transform .6s,filter .4s;display:block}
+.eq-card:hover img{transform:scale(1.05);filter:saturate(.6) brightness(.65)}
+.eq-info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px;background:linear-gradient(to top,rgba(12,9,6,.92),transparent 60%)}
+/* Grip sketch */
+.eq-grip-svg{background:#060504;overflow:hidden}
+.eq-grip-svg svg{position:absolute;inset:0;width:100%;height:100%}
+/* PTZ slideshow */
+.eq-ptz-collage{overflow:hidden;background:#050404}
+.ptz-slides{position:absolute;inset:0;pointer-events:none}
+.ptz-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;animation:ptz-show 12s ease-in-out infinite}
+.ptz-slide:nth-child(1){animation-delay:0s}
+.ptz-slide:nth-child(2){animation-delay:4s}
+.ptz-slide:nth-child(3){animation-delay:8s}
+.ptz-slide img{width:78%;height:78%;object-fit:contain;filter:brightness(1.05) contrast(1.08) saturate(.7);-webkit-mask-image:radial-gradient(ellipse 72% 76% at 50% 52%,black 40%,transparent 100%);mask-image:radial-gradient(ellipse 72% 76% at 50% 52%,black 40%,transparent 100%)}
+@keyframes ptz-show{0%,2%{opacity:0;transform:scale(.9)}10%{opacity:1;transform:scale(1)}28%{opacity:1;transform:scale(1)}34%{opacity:0;transform:scale(1.04)}35%,100%{opacity:0;transform:scale(1)}}
+.eq-cat{font-family:'Raleway',sans-serif;font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;color:var(--text)}
+.eq-sub{font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-top:3px;font-weight:600}
+
+/* ─── PTZ ─── */
+.ptz-s{background:var(--bg);border-top:1px solid var(--border);padding:110px 52px;position:relative;overflow:hidden}
+.ptz-s::after{content:'PTZ';position:absolute;right:-1%;bottom:-8%;font-family:'Raleway',sans-serif;font-weight:800;font-size:32vw;color:rgba(242,237,230,.02);pointer-events:none;line-height:1;letter-spacing:-.05em}
+.ptz-head{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:64px}
+.ptz-sub{color:var(--dim);font-size:.93rem;line-height:1.9}
+.ptz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.ptz-card{background:var(--bg2);padding:52px 38px 44px;position:relative;overflow:hidden;transition:background .3s,transform .3s}
+.ptz-card:hover{background:var(--bg3)}
+.ptz-bar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),rgba(224,116,40,.2));transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.ptz-card:hover .ptz-bar{transform:scaleX(1)}
+.ptz-tier{display:inline-flex;font-family:'Raleway',sans-serif;font-size:.56rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);border:1px solid var(--oborder);padding:3px 10px;border-radius:1px;margin-bottom:24px}
+.ptz-icon{width:56px;height:56px;color:rgba(224,116,40,.35);margin-bottom:20px;display:block}
+.ptz-model{font-family:'Raleway',sans-serif;font-weight:800;font-size:clamp(26px,3vw,38px);letter-spacing:.04em;text-transform:uppercase;color:var(--text);line-height:1;margin-bottom:6px}
+.ptz-brand{font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--dimmer);font-weight:500;margin-bottom:36px}
+.ptz-specs{list-style:none;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.ptz-spec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.ptz-spec-l{font-family:'Raleway',sans-serif;font-size:.59rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);font-weight:500;flex-shrink:0}
+.ptz-spec-v{font-family:'Raleway',sans-serif;font-size:.8rem;font-weight:600;color:var(--text);text-align:right}
+.ptz-spec-v em{font-style:normal;color:var(--orange)}
+.ptz-flag{position:absolute;bottom:44px;right:38px;font-family:'Raleway',sans-serif;font-weight:800;font-size:5rem;color:rgba(224,116,40,.04);line-height:1;letter-spacing:-.02em}
+
+/* ─── PTS ─── */
+.pts-s{background:var(--bg2);border-top:1px solid var(--border);padding:110px 52px;position:relative;overflow:hidden}
+.pts-layout{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:start}
+.pts-caps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:44px}
+.pts-cap{background:var(--bg);padding:28px 24px;transition:background .25s}
+.pts-cap:hover{background:var(--bg3)}
+.pts-cap-icon{width:30px;height:30px;color:var(--orange);margin-bottom:12px}
+.pts-cap-h{font-family:'Raleway',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;color:var(--text)}
+.pts-cap-p{font-size:.8rem;color:var(--dim);line-height:1.82}
+
+/* monitor wall visual */
+.pts-visual{position:relative}
+.pts-monitor-wrap{background:var(--bg);border:1px solid var(--border);padding:14px;position:relative}
+.pts-monitor-wrap::before{content:'МОНИТОРНАЯ СТЕНА · REALITY RENTAL';position:absolute;top:-1px;left:14px;transform:translateY(-50%);background:var(--bg2);padding:0 8px;font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dimmer);font-weight:600}
+.pts-feeds{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:3px;height:260px}
+.pts-feed{background:var(--bg2);position:relative;overflow:hidden;cursor:default}
+.pts-feed.main{grid-column:span 2;grid-row:span 2}
+.pts-feed-num{position:absolute;bottom:5px;left:7px;font-family:'Raleway',sans-serif;font-size:.5rem;letter-spacing:.18em;color:var(--dimmer);font-weight:700}
+.pts-feed.live .pts-feed-num{color:var(--orange)}
+.pts-feed.live::before{content:'';position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:#e03428;animation:blink 1.4s ease infinite}
+.pts-feed.active::after{content:'';position:absolute;inset:0;border:1px solid rgba(224,116,40,.25)}
+.pts-feed-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.18;filter:saturate(0)}
+.pts-feed.main .pts-feed-bg{opacity:.28}
+.pts-statusbar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border:1px solid var(--border);border-top:none}
+.pts-si{display:flex;align-items:center;gap:5px;font-family:'Raleway',sans-serif;font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dimmer)}
+.pts-si-dot{width:5px;height:5px;border-radius:50%;background:var(--dimmer);flex-shrink:0}
+.pts-si-dot.on{background:#3eb870;animation:blink 2.2s ease infinite}
+.pts-si-dot.rec{background:#e03428;animation:blink 1.4s ease infinite}
+.pts-servers{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
+.pts-srv-block{background:var(--bg);border:1px solid var(--border);padding:10px 12px}
+.pts-srv-name{font-family:'Raleway',sans-serif;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dimmer);margin-bottom:8px;font-weight:600}
+.pts-srv-bars{display:flex;flex-direction:column;gap:4px}
+.pts-srv-bar{height:2px;background:var(--border);border-radius:1px;overflow:hidden}
+.pts-srv-fill{height:100%;border-radius:1px;transition:width 2s ease}
+.pts-srv-fill.cpu{background:var(--orange)}
+.pts-srv-fill.ram{background:rgba(224,116,40,.55)}
+.pts-srv-fill.net{background:rgba(224,116,40,.3)}
+.pts-srv-label{display:flex;justify-content:space-between;margin-top:1px}
+.pts-srv-k{font-family:'Raleway',sans-serif;font-size:.42rem;color:var(--dimmer);letter-spacing:.1em}
+
+/* ─── CONTACT ─── */
+.contact{padding:130px 52px;text-align:center;position:relative;overflow:hidden;background:var(--bg)}
+.contact::before{content:'RR';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Raleway',sans-serif;font-weight:800;font-size:40vw;color:rgba(224,116,40,.03);pointer-events:none;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.ctitle{font-family:'Raleway',sans-serif;font-weight:200;font-size:clamp(48px,9vw,110px);text-transform:uppercase;line-height:.92;letter-spacing:.06em;margin-bottom:22px;position:relative}
+.ctitle em{font-style:normal;color:var(--orange);font-weight:300}
+.csub{color:var(--dim);font-size:.97rem;line-height:1.92;max-width:500px;margin:0 auto 44px;position:relative}
+.cbtns{display:flex;gap:14px;justify-content:center;position:relative}
+.btn-out{color:var(--dim);border:1px solid rgba(242,237,230,.18);padding:12px 26px;font-family:'Raleway',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;display:inline-flex;align-items:center;gap:9px;transition:all .2s}
+.btn-out:hover{border-color:rgba(242,237,230,.45);color:var(--text)}
+.cinfo{display:flex;justify-content:center;gap:52px;margin-top:56px;padding-top:44px;border-top:1px solid var(--border);position:relative;flex-wrap:wrap}
+.ci-l{font-family:'Raleway',sans-serif;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);margin-bottom:7px;font-weight:500}
+.ci-v{font-family:'Raleway',sans-serif;font-weight:600;font-size:.98rem;letter-spacing:.05em;color:var(--text)}
+
+/* ─── FOOTER ─── */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:28px 52px;display:flex;justify-content:space-between;align-items:center}
+footer .logo img{height:24px}
+.fcopy{font-family:'Raleway',sans-serif;font-size:.68rem;color:var(--dimmer);letter-spacing:.1em;font-weight:400}
+
+/* ─── PROJECTS ─── */
+.proj-s{background:var(--bg);border-top:1px solid var(--border);padding:110px 52px;padding-bottom:60px}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
+.proj-scroll{overflow-x:auto;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.proj-scroll::-webkit-scrollbar{display:none}
+.proj-scroll.drag{cursor:grabbing}
+.proj-track{display:flex;gap:10px;width:max-content}
+.proj-card{position:relative;width:480px;flex-shrink:0;overflow:hidden}
+.proj-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.1) brightness(.42) contrast(1.05);transition:transform .75s cubic-bezier(.16,1,.3,1),filter .55s;pointer-events:none}
+.proj-card:hover img{filter:saturate(.55) brightness(.72) contrast(1.02);transform:scale(1.03)}
+.proj-frame{position:absolute;inset:0;border:1px solid rgba(224,116,40,0);transition:border-color .5s}
+.proj-card:hover .proj-frame{border-color:rgba(224,116,40,.22)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  nav{padding:18px 28px}
+  .s,.ptz-s,.pts-s,.proj-s{padding:80px 28px}
+  .proj-card{width:360px}
+  .about{grid-template-columns:1fr;gap:44px}
+  .aimg{aspect-ratio:16/9}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(3){border-top:1px solid var(--border)}
+  .srv-grid{grid-template-columns:1fr}
+  .srv-head{grid-template-columns:1fr}
+  .eq-grid{grid-template-columns:repeat(4,1fr)}
+  .eq-card{grid-column:span 2}
+  .eq-card.half{grid-column:span 2;aspect-ratio:4/3}
+  .eq-card.full{grid-column:span 4;aspect-ratio:2.5/1}
+  .ptz-grid{grid-template-columns:1fr}
+  .ptz-head{grid-template-columns:1fr}
+  .pts-layout{grid-template-columns:1fr;gap:52px}
+  footer{flex-wrap:wrap;gap:14px;padding:22px 28px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero-content,.hero-strip{padding-left:24px;padding-right:24px}
+  .hero-strip{bottom:24px;left:24px;right:24px}
+  .rec{right:24px;top:68px}
+  .hero-scroll{right:24px}
+  .s,.ptz-s,.pts-s{padding:64px 24px}
+  .loc-head{flex-direction:column;align-items:flex-start;gap:14px}
+  .cinfo{gap:28px}
+  .proj-s{padding:64px 24px;padding-bottom:40px}
+  .proj-card{width:80vw}
+  .contact{padding:90px 24px}
+  .map-s{padding:72px 24px}
+  .pts-caps{grid-template-columns:1fr}
+  footer{flex-direction:column;text-align:center;gap:14px;padding:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo"><img src="logo-rr.png" alt="Reality Rental"></a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#equipment">Оборудование</a></li>
+    <li><a href="#contact" class="nav-cta">Связаться</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-vig"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Москва · Работаем по всему миру</p>
+    <h1 class="hero-title">
+      <span class="hl">REALITY</span>
+      <span class="hl">RENTAL</span>
+    </h1>
+    <p class="hero-sub">Профессиональная аренда оборудования для реалити-шоу.<br>От камеры до карнета — полное производство под ключ<br>в любой точке планеты.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-o">
+        Получить предложение
+        <svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#services" class="btn btn-ghost">Узнать больше →</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <span class="hloc home"><span class="hdot a"></span> Москва</span>
+    <div class="hline"></div>
+    <span class="hloc">Bali</span><span class="hdot"></span>
+    <span class="hloc">Vietnam</span><span class="hdot"></span>
+    <span class="hloc">Dominicana</span><span class="hdot"></span>
+    <span class="hloc">Morocco</span><span class="hdot"></span>
+    <span class="hloc">India</span>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div><span>Scroll</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ti">PARADISE RACE DOMINICANA</span><span class="ts"></span>
+    <span class="ti">DESERT QUEST MAROC</span><span class="ts"></span>
+    <span class="ti">VIETNAM EXPEDITION</span><span class="ts"></span>
+    <span class="ti">BALI ADVENTURES</span><span class="ts"></span>
+    <span class="ti">SURVIVAL REALITY SHOW</span><span class="ts"></span>
+    <span class="ti">MILLIONAIRE HUNT · INDIA</span><span class="ts"></span>
+    <span class="ti">PARADISE RACE DOMINICANA</span><span class="ts"></span>
+    <span class="ti">DESERT QUEST MAROC</span><span class="ts"></span>
+    <span class="ti">VIETNAM EXPEDITION</span><span class="ts"></span>
+    <span class="ti">BALI ADVENTURES</span><span class="ts"></span>
+    <span class="ti">SURVIVAL REALITY SHOW</span><span class="ts"></span>
+    <span class="ti">MILLIONAIRE HUNT · INDIA</span><span class="ts"></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="s" id="about">
+  <div class="about">
+    <div class="aimg r">
+      <img src="photo-111.jpg" alt="Cinema equipment" loading="lazy" style="filter:saturate(.35) brightness(.5) contrast(1.1)">
+    </div>
+    <div class="atxt r d2">
+      <p class="slabel">О компании</p>
+      <h2 class="atitle">МЫ СНИМАЕМ<br><em>ТАМ, ГДЕ</em><br>ДРУГИЕ НЕ<br>РЕШАЮТСЯ</h2>
+      <p><strong>Reality Rental</strong> — одна из крупнейших компаний по аренде оборудования для реалити-шоу в России. Базируемся в Москве, работаем на каждом континенте.</p>
+      <p>Мы не просто сдаём технику. Мы обеспечиваем <strong>полный производственный цикл</strong>: подбор оборудования, доставку в любую точку мира с оформлением карнетов и техническое сопровождение 24/7 на протяжении всей экспедиции.</p>
+      <p>Бали, Вьетнам, Доминикана, Марокко, Индия — наши технические группы работают там, где снимается история.</p>
+      <div class="tags">
+        <span class="tag">Full package</span>
+        <span class="tag">Pro equipment</span>
+        <span class="tag">Техподдержка 24/7</span>
+        <span class="tag">ATA Carnet</span>
+        <span class="tag">Логистика</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bg">
+  <div class="stats">
+    <div class="stat r"><div class="stat-n" data-to="15"><span class="cn">0</span><sup>+</sup></div><div class="stat-l">Лет на рынке</div></div>
+    <div class="stat r d1"><div class="stat-n" data-to="30"><span class="cn">0</span><sup>+</sup></div><div class="stat-l">Стран съёмок</div></div>
+    <div class="stat r d2"><div class="stat-n" data-to="500"><span class="cn">0</span><sup>+</sup></div><div class="stat-l">Проектов</div></div>
+    <div class="stat r d3"><div class="stat-n" data-to="10"><span class="cn">0</span><sup>K+</sup></div><div class="stat-l">Единиц техники</div></div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="proj-s" id="projects">
+  <div class="proj-head r">
+    <div>
+      <p class="slabel">Наши проекты</p>
+      <h2 class="stitle">ШОУ, ЗА<br><em>КОТОРЫМИ</em><br>МЫ СТОИМ</h2>
+    </div>
+    <p class="r d2" style="color:var(--dim);max-width:260px;font-size:.88rem;line-height:1.9;text-align:right">Федеральные каналы, топовые форматы — наше оборудование за кадром.</p>
+  </div>
+  <div class="proj-scroll" id="projScroll">
+    <div class="proj-track">
+      <div class="proj-card"><img src="проекты/выживалити.png" alt="Выживалити" loading="lazy"><div class="proj-frame"></div></div>
+      <div class="proj-card"><img src="проекты/мастер игры.png" alt="Мастер игры" loading="lazy"><div class="proj-frame"></div></div>
+      <div class="proj-card"><img src="проекты/первые на деревне.png" alt="Первые на деревне" loading="lazy"><div class="proj-frame"></div></div>
+      <div class="proj-card"><img src="проекты/работяги.png" alt="Работяги" loading="lazy"><div class="proj-frame"></div></div>
+      <div class="proj-card"><img src="проекты/титаны.png" alt="Титаны" loading="lazy"><div class="proj-frame"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="s" id="services">
+  <div class="srv-head">
+    <div class="r">
+      <p class="slabel">Что мы делаем</p>
+      <h2 class="stitle">КОМПЛЕКС<br><em>УСЛУГ</em></h2>
+    </div>
+    <p class="srv-head-right r d2">Мы берём на себя всё — от подбора оборудования до возврата карнета. Вам остаётся только снимать.</p>
+  </div>
+  <div class="srv-grid">
+    <div class="srv r">
+      <span class="srv-num">01</span>
+      <svg class="srv-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="4" y="14" width="30" height="21" rx="2"/><path d="M34 20l10-6v20l-10-6"/><circle cx="16" cy="24.5" r="5"/>
+      </svg>
+      <h3 class="srv-h">Парк оборудования</h3>
+      <p class="srv-p">Один из крупнейших парков кино- и телевизионного оборудования в России. Cinema-камеры, звук, свет, грип — всегда готово к экспедиции.</p>
+      <ul class="srv-ul">
+        <li>Sony FX6, FX3, Cinema Line</li>
+        <li>PTZ Panasonic AW-UE160 / UR150</li>
+        <li>Дроны и аэросъёмка</li>
+        <li>Профессиональный звук и свет</li>
+        <li>Грип и операторский транспорт</li>
+      </ul>
+    </div>
+    <div class="srv r d1">
+      <span class="srv-num">02</span>
+      <svg class="srv-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="18"/><path d="M24 12v12l8 4"/><path d="M12 24h4M32 24h4"/>
+      </svg>
+      <h3 class="srv-h">Техническое сопровождение</h3>
+      <p class="srv-p">Наши специалисты едут с вашей группой. ПТС, настройка, обслуживание и экстренная замена на площадке — 24/7 в любой точке мира.</p>
+      <ul class="srv-ul">
+        <li>Технические директора и DIT</li>
+        <li>Операторы и звукорежиссёры</li>
+        <li>Развёртка ПТС и серверного стека</li>
+        <li>Ремонт и замена на съёмке</li>
+        <li>Техподдержка по всему маршруту</li>
+      </ul>
+    </div>
+    <div class="srv r d2">
+      <span class="srv-num">03</span>
+      <svg class="srv-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="24" cy="24" r="18"/>
+        <path d="M24 6c0 0-10 9-10 18s10 18 10 18 10-9 10-18S24 6 24 6z"/><path d="M6 24h36"/>
+      </svg>
+      <h3 class="srv-h">Глобальная логистика</h3>
+      <p class="srv-p">Доставим оборудование в любую страну мира. Карнеты, таможня, страхование — всё под ключ. Вы не тратите ни минуты на бумаги.</p>
+      <ul class="srv-ul">
+        <li>Карнет ATA и TA</li>
+        <li>Таможенное оформление</li>
+        <li>Страхование оборудования</li>
+        <li>Упаковка и транспортировка</li>
+        <li>Экспресс-доставка по всему миру</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="s" id="locations" style="padding-bottom:60px;background:var(--bg2)">
+  <div class="loc-head">
+    <div class="r">
+      <p class="slabel">Наша география</p>
+      <h2 class="stitle">МЫ<br><em>ВЕЗДЕ</em></h2>
+    </div>
+    <p class="r d2" style="color:var(--dim);max-width:240px;font-size:.88rem;line-height:1.9;text-align:right">Более 30 стран. Джунгли, пустыни, острова — мы уже там.</p>
+  </div>
+  <div class="loc-scroll" id="locScroll">
+    <div class="loc-track">
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1672128556408-cb3416ff5c7e?w=640&q=80" alt="Bali" loading="lazy">
+        <div class="loc-grad"></div><span class="loc-yr">2023</span>
+        <div class="loc-info"><div class="loc-city">Bali</div><div class="loc-reg">Индонезия · Азия</div></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1547158292-c58e727209a6?w=640&q=80" alt="Vietnam" loading="lazy">
+        <div class="loc-grad"></div><span class="loc-yr">2022</span>
+        <div class="loc-info"><div class="loc-city">Vietnam</div><div class="loc-reg">Вьетнам · Азия</div></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1755024109199-60ae67f6ced2?w=640&q=80" alt="Dominicana" loading="lazy">
+        <div class="loc-grad"></div><span class="loc-yr">2024</span>
+        <div class="loc-info"><div class="loc-city">Dominicana</div><div class="loc-reg">Карибы</div></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1757356886675-c6a6f212fd0e?w=640&q=80" alt="Morocco" loading="lazy">
+        <div class="loc-grad"></div><span class="loc-yr">2023</span>
+        <div class="loc-info"><div class="loc-city">Morocco</div><div class="loc-reg">Марокко · Африка</div></div>
+      </div>
+      <div class="loc-card">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=640&q=80" alt="India" loading="lazy">
+        <div class="loc-grad"></div><span class="loc-yr">2024</span>
+        <div class="loc-info"><div class="loc-city">India</div><div class="loc-reg">Индия · Азия</div></div>
+      </div>
+      <div class="loc-extra">
+        <div style="font-family:'Raleway',sans-serif;font-weight:800;font-size:3rem;color:var(--orange);line-height:1">30+</div>
+        <div style="font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);text-align:center;font-weight:600">Стран<br>присутствия</div>
+        <a href="#contact" class="btn btn-o" style="font-size:.72rem;padding:10px 20px;margin-top:8px">Ваш проект →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-s">
+  <div style="text-align:center" class="r">
+    <p class="slabel" style="text-align:center">30+ стран присутствия</p>
+    <h2 class="stitle" style="text-align:center">КАРТА<br><em>ПРОЕКТОВ</em></h2>
+  </div>
+  <div class="map-wrap r d2">
+    <div class="map-grid"></div>
+    <svg class="map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#f2ede6" stroke-width=".7">
+      <path d="M105,80 L85,100 L75,130 L82,160 L98,180 L112,195 L120,210 L114,225 L122,238 L138,240 L148,228 L162,238 L175,228 L183,210 L188,190 L200,172 L204,152 L215,138 L212,118 L218,100 L210,86 L194,72 L175,66 L155,64 L135,68 L118,74Z"/>
+      <path d="M162,258 L150,280 L146,310 L152,345 L165,372 L178,392 L192,406 L204,398 L216,376 L222,348 L215,316 L204,288 L192,264 L178,252 L168,250Z"/>
+      <path d="M438,50 L425,66 L416,82 L418,100 L428,118 L448,124 L464,118 L474,100 L472,80 L462,62 L448,52Z"/>
+      <path d="M448,138 L432,158 L422,182 L420,210 L426,238 L438,266 L450,295 L462,318 L474,332 L488,328 L498,308 L502,280 L496,252 L492,224 L498,200 L492,174 L480,152 L466,140Z"/>
+      <path d="M488,38 L520,32 L570,36 L620,44 L660,56 L700,72 L730,88 L752,108 L745,132 L720,148 L688,152 L654,148 L620,140 L588,128 L558,114 L526,100 L500,84 L488,66Z"/>
+      <path d="M490,160 L510,155 L548,158 L590,165 L630,178 L664,196 L690,215 L705,238 L698,262 L674,278 L644,282 L610,272 L578,255 L548,236 L520,215 L498,194 L486,174Z"/>
+      <path d="M618,195 L650,190 L685,200 L714,218 L730,242 L724,268 L702,282 L675,285 L648,272 L630,250 L622,226 L618,210Z"/>
+      <path d="M720,82 L745,78 L775,82 L800,94 L815,112 L812,132 L795,144 L770,148 L745,140 L725,124 L716,106 L718,92Z"/>
+      <path d="M752,160 L785,155 L820,162 L850,176 L865,198 L858,222 L838,236 L812,240 L785,230 L762,212 L750,192 L748,174Z"/>
+      <path d="M558,220 L590,215 L622,222 L640,242 L635,265 L615,278 L590,280 L566,268 L550,248 L548,232Z"/>
+      <path d="M860,180 L888,175 L915,183 L930,200 L925,220 L908,232 L885,234 L864,220 L852,202 L852,188Z"/>
+      <path d="M862,80 L890,75 L920,82 L942,98 L945,118 L930,132 L908,136 L882,128 L862,112 L856,96Z"/>
+    </svg>
+    <div class="map-dot hq" style="left:57.5%;top:31%"><div class="map-pin"></div><div class="map-label">Москва · HQ</div></div>
+    <div class="map-dot" style="left:79%;top:52%"><div class="map-pin"></div><div class="map-label">Индия</div></div>
+    <div class="map-dot" style="left:83%;top:58%"><div class="map-pin"></div><div class="map-label">Бали</div></div>
+    <div class="map-dot" style="left:80%;top:47%"><div class="map-pin"></div><div class="map-label">Вьетнам</div></div>
+    <div class="map-dot" style="left:27%;top:55%"><div class="map-pin"></div><div class="map-label">Доминикана</div></div>
+    <div class="map-dot" style="left:50%;top:42%"><div class="map-pin"></div><div class="map-label">Марокко</div></div>
+  </div>
+</div>
+
+<!-- EQUIPMENT -->
+<section class="s" id="equipment">
+  <div class="r">
+    <p class="slabel">Что сдаём</p>
+    <h2 class="stitle">ПАРК<br><em>ТЕХНИКИ</em></h2>
+  </div>
+  <div class="eq-grid">
+    <!-- Ряд 1: Камеры + PTZ -->
+    <div class="eq-card half r">
+      <img src="generated/rr-day-equipment-camera-park.png" alt="Cameras" loading="lazy">
+      <div class="eq-info"><div class="eq-cat">Камеры</div><div class="eq-sub">Sony FX6 · Sony FX3 · Sony Cinema Line · 200+ единиц</div></div>
+    </div>
+    <div class="eq-card half r d1">
+      <img src="generated/rr-day-ptz-panasonic-150-field.png" alt="PTZ cameras" loading="lazy">
+      <div class="eq-info"><div class="eq-cat">PTZ-камеры</div><div class="eq-sub">Panasonic AW-UE160 · AW-UR150 · AW-UR100</div></div>
+    </div>
+    <!-- Ряд 2: Свет + Звук + Дроны -->
+    <div class="eq-card r d1">
+      <img src="generated/rr-day-equipment-lighting.png" alt="Lighting" loading="lazy">
+      <div class="eq-info"><div class="eq-cat">Свет</div><div class="eq-sub">Arri · Aputure · Profoto · 500+ источников</div></div>
+    </div>
+    <div class="eq-card r d2">
+      <img src="generated/rr-day-equipment-sound-clean.png" alt="Sound" loading="lazy">
+      <div class="eq-info"><div class="eq-cat">Звук</div><div class="eq-sub">Lectrosonics · Sound Devices · DPA</div></div>
+    </div>
+    <div class="eq-card r d3">
+      <img src="generated/rr-day-equipment-drone-clean.png" alt="Drone" loading="lazy">
+      <div class="eq-info"><div class="eq-cat">Дроны</div><div class="eq-sub">DJI · FPV · Cinema</div></div>
+    </div>
+    <!-- Ряд 3: Грип -->
+    <div class="eq-card full r d1 eq-grip-svg">
+      <svg viewBox="0 0 1400 350" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <filter id="rough" x="-4%" y="-4%" width="108%" height="108%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.022 0.012" numOctaves="2" seed="7" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <rect width="1400" height="350" fill="#060504"/>
+        <!-- sketchy elements -->
+        <g filter="url(#rough)" stroke="rgba(255,255,255,0.8)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <!-- РЕЛЬСЫ -->
+          <line x1="80" y1="288" x2="1360" y2="288" stroke-width="2.5"/>
+          <line x1="80" y1="298" x2="1360" y2="298" stroke-width="1.5"/>
+          <line x1="130" y1="283" x2="130" y2="304" stroke-width="1.2"/><line x1="230" y1="283" x2="230" y2="304" stroke-width="1.2"/>
+          <line x1="330" y1="283" x2="330" y2="304" stroke-width="1.2"/><line x1="430" y1="283" x2="430" y2="304" stroke-width="1.2"/>
+          <line x1="530" y1="283" x2="530" y2="304" stroke-width="1.2"/><line x1="630" y1="283" x2="630" y2="304" stroke-width="1.2"/>
+          <line x1="730" y1="283" x2="730" y2="304" stroke-width="1.2"/><line x1="830" y1="283" x2="830" y2="304" stroke-width="1.2"/>
+          <line x1="930" y1="283" x2="930" y2="304" stroke-width="1.2"/><line x1="1030" y1="283" x2="1030" y2="304" stroke-width="1.2"/>
+          <line x1="1130" y1="283" x2="1130" y2="304" stroke-width="1.2"/><line x1="1230" y1="283" x2="1230" y2="304" stroke-width="1.2"/>
+          <line x1="1330" y1="283" x2="1330" y2="304" stroke-width="1.2"/>
+          <!-- ТЕЛЕЖКА ДОЛЛИ -->
+          <rect x="398" y="252" width="316" height="37" stroke-width="2.2"/>
+          <line x1="418" y1="252" x2="418" y2="289" stroke-width="1"/><line x1="694" y1="252" x2="694" y2="289" stroke-width="1"/>
+          <line x1="438" y1="268" x2="674" y2="268" stroke-width="1"/>
+          <!-- колёса -->
+          <circle cx="445" cy="291" r="16" stroke-width="2.2"/><circle cx="445" cy="291" r="5" stroke-width="1.5"/>
+          <line x1="445" y1="275" x2="445" y2="307" stroke-width="1"/><line x1="429" y1="291" x2="461" y2="291" stroke-width="1"/>
+          <circle cx="667" cy="291" r="16" stroke-width="2.2"/><circle cx="667" cy="291" r="5" stroke-width="1.5"/>
+          <line x1="667" y1="275" x2="667" y2="307" stroke-width="1"/><line x1="651" y1="291" x2="683" y2="291" stroke-width="1"/>
+          <!-- КОЛОННА -->
+          <rect x="537" y="148" width="56" height="104" stroke-width="2.2"/>
+          <line x1="547" y1="165" x2="583" y2="165" stroke-width="1"/><line x1="547" y1="182" x2="583" y2="182" stroke-width="1"/>
+          <line x1="547" y1="199" x2="583" y2="199" stroke-width="1"/><line x1="547" y1="216" x2="583" y2="216" stroke-width="1"/>
+          <line x1="547" y1="233" x2="583" y2="233" stroke-width="1"/>
+          <!-- ШАРНИР ПОВОРОТА -->
+          <circle cx="565" cy="153" r="19" stroke-width="2.5"/>
+          <circle cx="565" cy="153" r="7" stroke-width="1.8"/>
+          <circle cx="565" cy="153" r="2" stroke-width="1" fill="rgba(255,255,255,0.6)"/>
+          <!-- СТРЕЛА КРАНА (двойная линия) -->
+          <line x1="205" y1="240" x2="1278" y2="40" stroke-width="3.5"/>
+          <line x1="207" y1="250" x2="1273" y2="50" stroke-width="1.5"/>
+          <!-- распорки стрелы -->
+          <line x1="268" y1="237" x2="276" y2="250" stroke-width="1.2"/><line x1="375" y1="220" x2="383" y2="232" stroke-width="1.2"/>
+          <line x1="480" y1="203" x2="488" y2="215" stroke-width="1.2"/><line x1="700" y1="170" x2="708" y2="182" stroke-width="1.2"/>
+          <line x1="855" y1="147" x2="863" y2="159" stroke-width="1.2"/><line x1="1005" y1="124" x2="1013" y2="136" stroke-width="1.2"/>
+          <line x1="1155" y1="101" x2="1163" y2="113" stroke-width="1.2"/>
+          <!-- КОНТРГРУЗ -->
+          <rect x="172" y="228" width="48" height="30" rx="2" stroke-width="2.2"/>
+          <line x1="181" y1="237" x2="212" y2="237" stroke-width="1"/><line x1="181" y1="246" x2="212" y2="246" stroke-width="1"/>
+          <!-- КАМЕРА НА КОНЦЕ СТРЕЛЫ -->
+          <line x1="1265" y1="46" x2="1265" y2="70" stroke-width="2.2"/>
+          <rect x="1242" y="60" width="52" height="30" rx="3" stroke-width="2"/>
+          <rect x="1250" y="40" width="40" height="24" rx="2" stroke-width="2.5"/>
+          <circle cx="1293" cy="52" r="14" stroke-width="2.5"/>
+          <circle cx="1293" cy="52" r="8" stroke-width="1.8"/>
+          <circle cx="1293" cy="52" r="3" stroke-width="1.2"/>
+          <path d="M1247,40 L1230,32 L1230,58 L1247,58" stroke-width="1.8"/>
+          <line x1="1230" y1="41" x2="1247" y2="41" stroke-width="1"/><line x1="1230" y1="51" x2="1247" y2="51" stroke-width="1"/>
+          <path d="M1256,40 L1256,30 L1278,30 L1278,40" stroke-width="1.8"/>
+          <circle cx="1256" cy="54" r="5" stroke-width="1.5"/>
+          <!-- кабель от камеры -->
+          <path d="M1262,90 C1257,108 1267,120 1260,138 C1253,155 1263,168 1255,185" stroke-width="1.2" opacity="0.6"/>
+          <!-- ОПЕРАТОР 1 (у колонны слева) -->
+          <circle cx="488" cy="205" r="13" stroke-width="1.8"/>
+          <line x1="488" y1="218" x2="488" y2="250" stroke-width="2"/>
+          <path d="M488,230 C503,224 518,220 532,218" stroke-width="1.8"/>
+          <line x1="488" y1="230" x2="470" y2="242" stroke-width="1.8"/>
+          <line x1="488" y1="250" x2="475" y2="272" stroke-width="1.8"/>
+          <line x1="488" y1="250" x2="500" y2="272" stroke-width="1.8"/>
+          <!-- ОПЕРАТОР 2 (справа от колонны) -->
+          <circle cx="642" cy="218" r="11" stroke-width="1.8"/>
+          <line x1="642" y1="229" x2="642" y2="257" stroke-width="1.8"/>
+          <line x1="630" y1="241" x2="654" y2="239" stroke-width="1.8"/>
+          <line x1="642" y1="257" x2="632" y2="278" stroke-width="1.8"/>
+          <line x1="642" y1="257" x2="652" y2="278" stroke-width="1.8"/>
+          <!-- МОНИТОР НА СТОЙКЕ (дальний правый) -->
+          <rect x="1335" y="208" width="52" height="34" rx="2" stroke-width="1.8"/>
+          <line x1="1342" y1="222" x2="1379" y2="222" stroke-width="0.9" opacity="0.5"/>
+          <line x1="1342" y1="232" x2="1379" y2="232" stroke-width="0.9" opacity="0.5"/>
+          <line x1="1361" y1="242" x2="1361" y2="278" stroke-width="2"/>
+          <line x1="1342" y1="278" x2="1380" y2="278" stroke-width="2"/>
+          <line x1="1342" y1="278" x2="1334" y2="293" stroke-width="1.5"/>
+          <line x1="1380" y1="278" x2="1388" y2="293" stroke-width="1.5"/>
+          <!-- человек у монитора -->
+          <circle cx="1320" cy="218" r="11" stroke-width="1.5"/>
+          <line x1="1320" y1="229" x2="1320" y2="257" stroke-width="1.5"/>
+          <path d="M1308,241 L1320,235 L1335,238" stroke-width="1.5"/>
+          <line x1="1320" y1="257" x2="1310" y2="278" stroke-width="1.5"/>
+          <line x1="1320" y1="257" x2="1330" y2="278" stroke-width="1.5"/>
+        </g>
+        <!-- аннотации (без фильтра — чёткие) -->
+        <g font-family="monospace" font-size="11" fill="rgba(255,255,255,0.32)" stroke="none">
+          <line x1="565" y1="134" x2="565" y2="116" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" stroke-dasharray="3,4"/>
+          <text x="524" y="113">PIVOT</text>
+          <line x1="1293" y1="38" x2="1293" y2="18" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" stroke-dasharray="3,4"/>
+          <text x="1272" y="15">CAM</text>
+          <line x1="196" y1="230" x2="155" y2="208" stroke="rgba(255,255,255,0.3)" stroke-width="0.8" stroke-dasharray="3,4"/>
+          <text x="100" y="205">CW</text>
+        </g>
+      </svg>
+      <div class="eq-info"><div class="eq-cat">Грип и операторский транспорт</div><div class="eq-sub">Dolly · Кран · Steadicam · Слайдер · Операторская тележка · Camera Car</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PTZ-REMOVED -->
+<section style="display:none">
+  <div class="ptz-head">
+    <div class="r">
+      <p class="slabel">Дистанционное управление</p>
+      <h2 class="stitle">PTZ<br><em>СИСТЕМЫ</em></h2>
+    </div>
+    <p class="ptz-sub r d2">Panasonic Broadcast Line — профессиональные PTZ-камеры для реалити-шоу, многокамерных трансляций и удалённого управления. Работают в связке с нашим ПТС.</p>
+  </div>
+  <div class="ptz-grid r d1">
+
+    <!-- AW-UE160 -->
+    <div class="ptz-card">
+      <div class="ptz-bar"></div>
+      <div class="ptz-flag">160</div>
+      <span class="ptz-tier">Flagship</span>
+      <svg class="ptz-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="10" y="18" width="28" height="22" rx="2"/>
+        <circle cx="24" cy="29" r="7"/>
+        <circle cx="24" cy="29" r="3.5"/>
+        <path d="M38 24l10-5v20l-10-5"/>
+        <path d="M20 40v5M28 40v5M16 45h16"/>
+        <path d="M10 22l-5-3M10 36l-5 3"/>
+        <path d="M18 13c0-2 3-3 6-3s6 1 6 3"/>
+      </svg>
+      <div class="ptz-model">AW-UE160</div>
+      <div class="ptz-brand">Panasonic · PTZ Camera</div>
+      <ul class="ptz-specs">
+        <li class="ptz-spec"><span class="ptz-spec-l">Разрешение</span><span class="ptz-spec-v"><em>4K</em> / 60p</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Сенсор</span><span class="ptz-spec-v">1″ MOS</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Zoom</span><span class="ptz-spec-v">20× + <em>12× i.ZOOM</em></span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Угол</span><span class="ptz-spec-v">74.1° широкий</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Протоколы</span><span class="ptz-spec-v"><em>NDI|HX2</em> · SRT · RTSP</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Выходы</span><span class="ptz-spec-v">HDMI · 3G-SDI</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Защита</span><span class="ptz-spec-v">IP66 · –10°C</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">AI-трекинг</span><span class="ptz-spec-v"><em>Автоматический</em></span></li>
+      </ul>
+    </div>
+
+    <!-- AW-UR150 -->
+    <div class="ptz-card">
+      <div class="ptz-bar"></div>
+      <div class="ptz-flag">150</div>
+      <span class="ptz-tier">Pro IP</span>
+      <svg class="ptz-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="10" y="18" width="28" height="22" rx="2"/>
+        <circle cx="24" cy="29" r="7"/>
+        <circle cx="24" cy="29" r="3.5"/>
+        <path d="M38 24l10-5v20l-10-5"/>
+        <path d="M20 40v5M28 40v5M16 45h16"/>
+        <path d="M10 22l-5-3M10 36l-5 3"/>
+        <path d="M18 13c0-2 3-3 6-3s6 1 6 3"/>
+      </svg>
+      <div class="ptz-model">AW-UR150</div>
+      <div class="ptz-brand">Panasonic · PTZ Camera</div>
+      <ul class="ptz-specs">
+        <li class="ptz-spec"><span class="ptz-spec-l">Разрешение</span><span class="ptz-spec-v"><em>4K</em> / 60p</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Сенсор</span><span class="ptz-spec-v">1″ MOS</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Zoom</span><span class="ptz-spec-v"><em>20×</em> оптический</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Стриминг</span><span class="ptz-spec-v">SRT · RTMP · USB</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Протоколы</span><span class="ptz-spec-v"><em>NDI</em> · IP · RTSP</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Выходы</span><span class="ptz-spec-v">HDMI · 3G-SDI</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Защита</span><span class="ptz-spec-v">IP66 · –10°C</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">AI-трекинг</span><span class="ptz-spec-v"><em>Автоматический</em></span></li>
+      </ul>
+    </div>
+
+    <!-- AW-UR100 -->
+    <div class="ptz-card">
+      <div class="ptz-bar"></div>
+      <div class="ptz-flag">100</div>
+      <span class="ptz-tier">Compact</span>
+      <svg class="ptz-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2">
+        <rect x="12" y="20" width="24" height="18" rx="2"/>
+        <circle cx="24" cy="29" r="6"/>
+        <circle cx="24" cy="29" r="3"/>
+        <path d="M36 24l9-4v18l-9-4"/>
+        <path d="M20 38v5M28 38v5M17 43h14"/>
+        <path d="M12 23l-4-2M12 35l-4 2"/>
+        <path d="M19 15c0-2 2-3 5-3s5 1 5 3"/>
+      </svg>
+      <div class="ptz-model">AW-UR100</div>
+      <div class="ptz-brand">Panasonic · PTZ Camera</div>
+      <ul class="ptz-specs">
+        <li class="ptz-spec"><span class="ptz-spec-l">Разрешение</span><span class="ptz-spec-v"><em>4K</em> / 60p</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Сенсор</span><span class="ptz-spec-v">1/2.5″ MOS</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Zoom</span><span class="ptz-spec-v"><em>20×</em> оптический</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Стриминг</span><span class="ptz-spec-v">SRT · RTMP · HLS</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Протоколы</span><span class="ptz-spec-v"><em>NDI</em> · IP</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Выходы</span><span class="ptz-spec-v">HDMI · SDI</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">Защита</span><span class="ptz-spec-v">IP65</span></li>
+        <li class="ptz-spec"><span class="ptz-spec-l">AI-трекинг</span><span class="ptz-spec-v"><em>Автоматический</em></span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PTS-REMOVED -->
+<section style="display:none" id="pts">
+  <div class="pts-layout">
+    <div>
+      <div class="r">
+        <p class="slabel">Мобильная студия</p>
+        <h2 class="stitle">ПТС &<br><em>СЕРВЕРЫ</em></h2>
+      </div>
+      <p class="r d1" style="color:var(--dim);font-size:.97rem;line-height:1.92;margin-top:28px;max-width:480px">Полноценная телевизионная студия — прямо на площадке. Мы разворачиваем серверный стек, систему многоканального мониторинга и live-трансляцию за несколько часов в любой точке мира.</p>
+      <div class="pts-caps r d2">
+        <div class="pts-cap">
+          <svg class="pts-cap-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="2" y="6" width="28" height="6" rx="1"/><circle cx="26" cy="9" r="1.5"/>
+            <rect x="2" y="15" width="28" height="6" rx="1"/><circle cx="26" cy="18" r="1.5"/>
+            <rect x="2" y="24" width="28" height="6" rx="1"/><circle cx="26" cy="27" r="1.5"/>
+          </svg>
+          <div class="pts-cap-h">Серверный стек</div>
+          <p class="pts-cap-p">Запись 24+ каналов параллельно. ProRes, H.265, DNxHD — любые кодеки под задачу.</p>
+        </div>
+        <div class="pts-cap">
+          <svg class="pts-cap-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="2" y="4" width="12" height="9" rx="1"/><rect x="18" y="4" width="12" height="9" rx="1"/>
+            <rect x="2" y="17" width="12" height="9" rx="1"/><rect x="18" y="17" width="12" height="9" rx="1"/>
+            <circle cx="8" cy="8.5" r="2"/><circle cx="24" cy="8.5" r="2"/>
+          </svg>
+          <div class="pts-cap-h">Мониторинг</div>
+          <p class="pts-cap-p">Стена мониторов 12+ дисплеев. Все камеры и PTZ-потоки — в единой системе контроля.</p>
+        </div>
+        <div class="pts-cap">
+          <svg class="pts-cap-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M16 4a12 12 0 100 24A12 12 0 0016 4z"/>
+            <path d="M16 4v24M4 16h24"/>
+            <path d="M6.3 9C9 11 12.4 12.5 16 12.5S23 11 25.7 9M6.3 23c2.7-2 6.1-3.5 9.7-3.5s7 1.5 9.7 3.5"/>
+          </svg>
+          <div class="pts-cap-h">Live-трансляция</div>
+          <p class="pts-cap-p">SRT, RTMP, HLS до 10 потоков одновременно. Задержка менее 1 секунды через спутник.</p>
+        </div>
+        <div class="pts-cap">
+          <svg class="pts-cap-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+            <rect x="3" y="8" width="26" height="16" rx="2"/>
+            <path d="M10 24v4M22 24v4M7 28h18"/>
+            <path d="M8 13h4v6H8zM14 13h4v6h-4zM20 13h4v6h-4z"/>
+          </svg>
+          <div class="pts-cap-h">Коммутация</div>
+          <p class="pts-cap-p">Матричный коммутатор 32×32. Управление PTZ, микшер звука, графика — единый пульт режиссёра.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monitor wall visual -->
+    <div class="pts-visual r d3">
+      <div class="pts-monitor-wrap">
+        <div class="pts-feeds" id="ptsFeeds">
+          <!-- main feed -->
+          <div class="pts-feed main live active">
+            <div class="pts-feed-bg" style="background-image:url('generated/rr-control-room.png')"></div>
+            <div class="pts-feed-num">MAIN · PGM</div>
+          </div>
+          <!-- aux feeds -->
+          <div class="pts-feed active"><div class="pts-feed-bg" style="background-image:url('generated/rr-equipment-cameras.png')"></div><div class="pts-feed-num">CAM 3</div></div>
+          <div class="pts-feed live"><div class="pts-feed-bg" style="background-image:url('generated/rr-equipment-ptz.png')"></div><div class="pts-feed-num">PTZ 1</div></div>
+          <div class="pts-feed"><div class="pts-feed-num">PTZ 2</div></div>
+          <div class="pts-feed active"><div class="pts-feed-bg" style="background-image:url('generated/rr-location-morocco.png')"></div><div class="pts-feed-num">CAM 5</div></div>
+          <div class="pts-feed"><div class="pts-feed-num">PTZ 3</div></div>
+          <div class="pts-feed live"><div class="pts-feed-bg" style="background-image:url('generated/rr-location-bali.png')"></div><div class="pts-feed-num">CAM 7</div></div>
+          <div class="pts-feed active"><div class="pts-feed-bg" style="background-image:url('generated/rr-location-india.png')"></div><div class="pts-feed-num">CAM 8</div></div>
+          <div class="pts-feed"><div class="pts-feed-num">AUX 1</div></div>
+          <div class="pts-feed live"><div class="pts-feed-num">AUX 2</div></div>
+        </div>
+        <div class="pts-statusbar">
+          <div class="pts-si"><div class="pts-si-dot on"></div>LIVE</div>
+          <div class="pts-si"><div class="pts-si-dot rec"></div>REC</div>
+          <div class="pts-si"><div class="pts-si-dot on"></div>STREAM · SRT</div>
+          <div class="pts-si"><div class="pts-si-dot"></div>24 FEEDS</div>
+          <div class="pts-si" id="ptsTime" style="margin-left:auto">00:00:00</div>
+        </div>
+      </div>
+      <div class="pts-servers">
+        <div class="pts-srv-block">
+          <div class="pts-srv-name">SRV-01 · Запись</div>
+          <div class="pts-srv-bars">
+            <div class="pts-srv-bar"><div class="pts-srv-fill cpu" style="width:0%" data-w="78%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill ram" style="width:0%" data-w="62%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill net" style="width:0%" data-w="91%"></div></div>
+          </div>
+          <div class="pts-srv-label"><span class="pts-srv-k">CPU</span><span class="pts-srv-k">RAM</span><span class="pts-srv-k">I/O</span></div>
+        </div>
+        <div class="pts-srv-block">
+          <div class="pts-srv-name">SRV-02 · Stream</div>
+          <div class="pts-srv-bars">
+            <div class="pts-srv-bar"><div class="pts-srv-fill cpu" style="width:0%" data-w="44%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill ram" style="width:0%" data-w="55%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill net" style="width:0%" data-w="72%"></div></div>
+          </div>
+          <div class="pts-srv-label"><span class="pts-srv-k">CPU</span><span class="pts-srv-k">RAM</span><span class="pts-srv-k">NET</span></div>
+        </div>
+        <div class="pts-srv-block">
+          <div class="pts-srv-name">SRV-03 · Резерв</div>
+          <div class="pts-srv-bars">
+            <div class="pts-srv-bar"><div class="pts-srv-fill cpu" style="width:0%" data-w="12%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill ram" style="width:0%" data-w="28%"></div></div>
+            <div class="pts-srv-bar"><div class="pts-srv-fill net" style="width:0%" data-w="8%"></div></div>
+          </div>
+          <div class="pts-srv-label"><span class="pts-srv-k">CPU</span><span class="pts-srv-k">RAM</span><span class="pts-srv-k">NET</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 class="ctitle r">ДАВАЙТЕ<br>СНИМАТЬ<br><em>ВМЕСТЕ</em></h2>
+  <p class="csub r d1">Расскажите о вашем проекте — мы подготовим индивидуальное предложение в течение 24 часов.</p>
+  <div class="cbtns r d2">
+    <a href="mailto:hello@realityrental.ru" class="btn btn-o">
+      Написать нам
+      <svg width="14" height="14" fill="none" viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="tel:+79139037167" class="btn-out">+7-913-903-7167</a>
+  </div>
+  <div class="cinfo r d3">
+    <div><div class="ci-l">Офис</div><div class="ci-v">Москва, Россия</div></div>
+    <div><div class="ci-l">Рабочие часы</div><div class="ci-v">Пн–Пт, 9:00–19:00</div></div>
+    <div><div class="ci-l">Экспедиции</div><div class="ci-v">24 / 7 / 365</div></div>
+    <div><div class="ci-l">Email</div><div class="ci-v">hello@realityrental.ru</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo"><img src="logo-rr.png" alt="Reality Rental"></a>
+  <span class="fcopy">© 2024 Reality Rental · Все права защищены</span>
+</footer>
+
+<script>
+// nav + logo scroll
+const nav = document.getElementById('nav');
+const logoImg = nav.querySelector('.logo img');
+let logoAF;
+addEventListener('scroll', () => {
+  nav.classList.toggle('on', scrollY > 60);
+  cancelAnimationFrame(logoAF);
+  const tilt = scrollY > 10 ? (scrollY % 60 < 30 ? 0.6 : -0.6) : 0;
+  logoImg.style.transform = `scale(${scrollY > 60 ? 0.88 : 1}) rotate(${tilt}deg)`;
+  logoAF = requestAnimationFrame(() => {
+    logoImg.style.transition = 'transform .55s cubic-bezier(.16,1,.3,1),opacity .2s';
+  });
+}, {passive:true});
+
+// hero parallax
+const hero = document.getElementById('hero');
+const bg = hero.querySelector('.hero-bg');
+hero.classList.add('go');
+addEventListener('scroll', () => {
+  if(scrollY < innerHeight) bg.style.transform = `translateY(${scrollY * 0.38}px) scale(1)`;
+}, {passive:true});
+
+// scroll reveal
+const ro = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('vis'); }), {threshold:.08});
+document.querySelectorAll('.r').forEach(el => ro.observe(el));
+
+// counters
+const co = new IntersectionObserver(e => {
+  e.forEach(x => {
+    if(!x.isIntersecting || x.target._done) return;
+    x.target._done = true;
+    const to = +x.target.dataset.to, span = x.target.querySelector('.cn');
+    const dur = 1800, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min((now-t0)/dur,1);
+      span.textContent = Math.round((1-Math.pow(1-p,3))*to);
+      if(p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}, {threshold:.5});
+document.querySelectorAll('.stat-n[data-to]').forEach(el => co.observe(el));
+
+// drag scroll projects
+const ps = document.getElementById('projScroll');
+let pdn=false, psx=0, psl=0;
+ps.addEventListener('mousedown', e => { pdn=true; psx=e.pageX-ps.offsetLeft; psl=ps.scrollLeft; ps.classList.add('drag'); });
+addEventListener('mouseup', () => { pdn=false; ps.classList.remove('drag'); });
+ps.addEventListener('mousemove', e => { if(!pdn) return; e.preventDefault(); ps.scrollLeft = psl-(e.pageX-ps.offsetLeft-psx)*1.8; });
+
+// drag scroll locations
+const ls = document.getElementById('locScroll');
+let dn=false, sx=0, sl=0;
+ls.addEventListener('mousedown', e => { dn=true; sx=e.pageX-ls.offsetLeft; sl=ls.scrollLeft; ls.classList.add('drag'); });
+addEventListener('mouseup', () => { dn=false; ls.classList.remove('drag'); });
+ls.addEventListener('mousemove', e => { if(!dn) return; e.preventDefault(); ls.scrollLeft = sl-(e.pageX-ls.offsetLeft-sx)*1.8; });
+
+// PTS clock
+const ptsTime = document.getElementById('ptsTime');
+const t0 = Date.now();
+setInterval(() => {
+  const s = Math.floor((Date.now()-t0)/1000);
+  const h=String(Math.floor(s/3600)).padStart(2,'0');
+  const m=String(Math.floor((s%3600)/60)).padStart(2,'0');
+  const sec=String(s%60).padStart(2,'0');
+  ptsTime.textContent = h+':'+m+':'+sec;
+}, 1000);
+
+// PTS server bars animate on scroll
+const srvObs = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.querySelectorAll('.pts-srv-fill[data-w]').forEach(bar => {
+        setTimeout(() => bar.style.width = bar.dataset.w, 300);
+      });
+      srvObs.unobserve(entry.target);
+    }
+  });
+}, {threshold:.4});
+document.querySelectorAll('.pts-srv-block').forEach(b => srvObs.observe(b));
+</script>
+<div class="rec"><div class="rec-dot"></div><span>REC</span></div>
+</body>
+</html>
